@@ -107,6 +107,30 @@ dialog input{width:100%;padding:10px;border-radius:10px;border:2px solid var(--l
 @media(max-width:520px){.addbox{grid-template-columns:1fr 90px}.addbox .ghost{grid-column:1/-1}}
 #musicBtn{position:fixed;right:12px;top:12px;z-index:10;background:var(--beak);color:var(--night);border:0;border-radius:999px;padding:10px 18px;font:600 .9rem 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 4px 12px #0008}
 .podium{padding-top:40px}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.jump a{background:var(--plum);color:var(--cream);text-decoration:none;border:2px solid var(--lilac);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
+h2[id]{scroll-margin-top:70px}
+.news{display:grid;gap:10px}
+.card{background:var(--plum);border-radius:16px;padding:14px 16px;overflow-wrap:anywhere}
+.news article{border-left:6px solid var(--gold)}
+.news p{white-space:pre-line}
+.news time{display:block;color:var(--lilac);font-size:.8rem;margin-top:6px}
+.how{padding-left:20px;margin-top:8px}
+.search,.newsform input,.newsform textarea{width:100%;background:var(--night);color:var(--cream);border:2px solid var(--lilac);border-radius:12px;padding:10px 12px;font:500 1rem 'Be Vietnam Pro',sans-serif}
+.search{margin:14px 0 4px}
+.faction{--c:var(--silver);margin-top:10px}
+.faction.d{--c:#ff7a7a}.faction.n{--c:var(--gold)}
+.faction summary{cursor:pointer;background:var(--plum);border:2px solid var(--c);border-radius:14px;padding:10px 16px;font:700 1.2rem 'Baloo 2',sans-serif}
+.roles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.roles li{background:var(--plum);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px}
+.roles li[hidden]{display:none}
+.roles b{display:block;color:var(--c);font:700 1.1rem 'Baloo 2',sans-serif}
+.roles span{font-size:.9rem}
+.note a{color:var(--gold)}
+.sub{margin:22px 0 10px}
+.newsform{display:grid;gap:8px}
+.newsform .ghost{margin:0;justify-self:start}
+.nrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--night);border-radius:10px;padding:4px 12px;margin-top:6px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -119,7 +143,11 @@ dialog input{width:100%;padding:10px;border-radius:10px;border:2px solid var(--l
 </header>
 
 <main class="wrap">
-  <h2>Top 3 của làng</h2>
+  <nav class="jump"><a href="#thong-bao">📢 Thông báo</a><a href="#bxh">🏆 Xếp hạng</a><a href="#tim-hieu">📖 Vai trò</a></nav>
+  <h2 id="thong-bao">Thông báo của làng</h2>
+  <div class="news" id="news" aria-live="polite"><p class="card">Đang tải thông báo…</p></div>
+
+  <h2 id="bxh">Top 3 của làng</h2>
   <div class="podium" id="podium"><p id="loading" style="grid-column:1/-1;text-align:center">🪿 Đang tải bảng xếp hạng…</p></div>
 
   <h2>Top 4 và 5</h2>
@@ -127,12 +155,33 @@ dialog input{width:100%;padding:10px;border-radius:10px;border:2px solid var(--l
 
   <h2>Những người còn lại</h2>
   <ol class="list" id="rest"></ol>
+
+  <h2 id="tim-hieu">Tìm hiểu về game và vai trò</h2>
+  <div class="card">
+    <p><b>Goose Goose Duck</b> là game suy luận xã hội tối đa 16 người. Mỗi người nhận bí mật một vai và thắng theo mục tiêu của phe mình.</p>
+    <ul class="how">
+      <li><b>Ngỗng:</b> làm hết nhiệm vụ hoặc loại hết mối nguy.</li>
+      <li><b>Vịt:</b> trà trộn, ra tay và phá hoại để áp đảo Ngỗng.</li>
+      <li><b>Trung lập:</b> theo đuổi mục tiêu riêng.</li>
+      <li><b>Họp:</b> khi có người báo xác hoặc gọi họp, cả làng thảo luận rồi bỏ phiếu.</li>
+    </ul>
+  </div>
+  <input id="roleQ" class="search" type="search" placeholder="🔍 Tìm vai, ví dụ: Sheriff, xác, bỏ phiếu" aria-label="Tìm vai trò">
+<details class="faction g" open><summary>🪿 Phe Ngỗng <small>(23 vai)</small></summary><ul class="roles"><li><b>Goose</b><span>Ngỗng thường. Làm nhiệm vụ, tìm và bỏ phiếu loại Vịt.</span></li><li><b>Sheriff</b><span>Có thể hạ bất kỳ ai, nhưng nếu hạ nhầm Ngỗng thì chết theo.</span></li><li><b>Vigilante</b><span>Được hạ một người mà không bị phạt.</span></li><li><b>Detective</b><span>Điều tra xem một người có hạ ai trong vòng này không.</span></li><li><b>Medium</b><span>Biết số hồn ma đang có trong ván.</span></li><li><b>Mortician</b><span>Khám xác để biết vai của người chết.</span></li><li><b>Birdwatcher</b><span>Nhìn xuyên tường, đổi lại tầm nhìn bị bó hẹp.</span></li><li><b>Canadian</b><span>Khi bị hạ hoặc bị nuốt, tự động báo xác sau giây lát.</span></li><li><b>Celebrity</b><span>Khi bị hạ, chỉ phe Ngỗng được báo động.</span></li><li><b>Gravy</b><span>Làm nhiệm vụ để tích tiền thưởng. Kẻ hạ Gravy sẽ cướp phần thưởng.</span></li><li><b>Mimic</b><span>Phe Vịt nhìn bạn như một con Vịt.</span></li><li><b>Politician</b><span>Được phần thắng khi bỏ phiếu hòa, và không thể bị tống vào tù.</span></li><li><b>Locksmith</b><span>Mở cửa nhà tù không cần chìa.</span></li><li><b>Avenger</b><span>Chứng kiến án mạng thì được ra tay trong thời gian ngắn.</span></li><li><b>Engineer</b><span>Chui cống được trong chốc lát và phát hiện Vịt phá hoại ở đâu.</span></li><li><b>Astral</b><span>Xuất hồn đi xuyên tường.</span></li><li><b>Stalker</b><span>Theo dõi vị trí một người bằng mũi tên chỉ hướng.</span></li><li><b>Bodyguard</b><span>Bảo vệ một mục tiêu được giao; đỡ đòn thay nếu đứng chắn.</span></li><li><b>Lobbyist</b><span>Tích đủ phiếu trong các cuộc họp để mở khả năng ra tay.</span></li><li><b>Fortune Teller</b><span>Được gợi ý những người có thể là Vịt khi họp.</span></li><li><b>Lover</b><span>Được ghép đôi (có cả bản phe Vịt). Một người chết thì người kia chết theo; thắng nếu cả hai còn trong 3 người cuối.</span></li><li><b>Tracker</b><span>Thấy người ở ngoài trời khi có bão cát (bản đồ Ancient Sands).</span></li><li><b>Street Urchin</b><span>Mở khóa cửa từ bên trong phòng (bản đồ Ancient Sands).</span></li></ul></details>
+<details class="faction d"><summary>🦆 Phe Vịt <small>(20 vai)</small></summary><ul class="roles"><li><b>Duck</b><span>Vịt thường. Hạ Ngỗng, chui cống, phá hoại và giả vờ làm nhiệm vụ.</span></li><li><b>Assassin</b><span>Đoán vai trong cuộc họp để hạ người đó, tối đa 2 lần. Đoán sai thì mình chết.</span></li><li><b>Cannibal</b><span>Ăn một xác để phi tang.</span></li><li><b>Demolitionist</b><span>Gài bom lên người chơi; bom có thể bị chuyền sang người khác.</span></li><li><b>Esper</b><span>Trò chuyện từ xa với nạn nhân rồi hạ họ sau một khoảng thời gian.</span></li><li><b>Hitman</b><span>Hạ đúng mục tiêu được giao để nhận thưởng.</span></li><li><b>Identity Thief</b><span>Tự biến thành người vừa hạ cho đến cuộc họp kế tiếp.</span></li><li><b>Invisibility</b><span>Tàng hình một lúc, nhưng khi đó không thấy người khác.</span></li><li><b>Mime</b><span>Điều khiển người khác di chuyển bắt chước theo mình.</span></li><li><b>Morphling</b><span>Lấy mẫu rồi biến hình thành người đó trong thời gian ngắn.</span></li><li><b>Ninja</b><span>Hạ cùng lúc 2 người trong tầm, đổi lại hồi chiêu gấp ba.</span></li><li><b>Party</b><span>Làm mọi người đổi sang giọng the thé trong cuộc họp.</span></li><li><b>Preacher</b><span>Chọn người không thuộc phe Vịt để tăng sức phiếu của họ.</span></li><li><b>Professional</b><span>Ngỗng không nhìn thấy cảnh bạn ra tay.</span></li><li><b>Serial Killer</b><span>Hạ đúng mục tiêu thì hồi chiêu nhanh hơn, hạ người khác thì lâu hơn.</span></li><li><b>Silencer</b><span>Cấm một người nói trong cuộc họp.</span></li><li><b>Snitch</b><span>Nếu chỉ mình bạn bỏ phiếu cho ai, người đó vào tù.</span></li><li><b>Spy</b><span>Nếu chỉ mình bạn bỏ phiếu cho ai, bạn biết vai của họ.</span></li><li><b>Undertaker</b><span>Kéo xác đi giấu, di chuyển chậm hơn.</span></li><li><b>Warlock</b><span>Thay phá hoại bằng đàn châu chấu giết người trong một phòng.</span></li></ul></details>
+<details class="faction n"><summary>🕊️ Trung lập <small>(6 vai)</small></summary><ul class="roles"><li><b>Dodo</b><span>Thắng nếu bị bỏ phiếu loại.</span></li><li><b>Dueling Dodos</b><span>Hai Dodo đối đầu; phải bị bỏ phiếu loại sau khi đối thủ đã chết mới thắng.</span></li><li><b>Vulture</b><span>Ăn đủ số xác để thắng.</span></li><li><b>Pigeon</b><span>Lây bệnh cho toàn bộ người còn sống trong một vòng để thắng.</span></li><li><b>Falcon</b><span>Trở thành người sống sót cuối cùng. Khi họp chỉ được bỏ qua phiếu.</span></li><li><b>Pelican</b><span>Nuốt người chơi, thắng khi là kẻ sống sót cuối cùng. Khi họp chỉ được bỏ qua phiếu.</span></li></ul></details>
+  <p id="noRole" class="note" hidden>Không tìm thấy vai nào.</p>
+  <p class="note">Danh sách gồm các vai phổ biến ở chế độ cổ điển, chưa đủ mọi vai và chế độ đặc biệt. Game cập nhật thường xuyên, nếu khác thì lấy mô tả trong game làm chuẩn. Tham khảo: <a href="https://goose-goose-duck.fandom.com/wiki/Roles" target="_blank" rel="noopener">Goose Goose Duck Wiki</a>.</p>
 </main>
 
 <section class="wrap admin" id="admin" hidden>
   <h2>Quản lý bảng xếp hạng (Admin)</h2>
   <div class="egrid" id="editGrid"></div>
   <div class="addbox"><input id="newName" maxlength="30" placeholder="Tên người mới"><input id="newPts" type="number" placeholder="Điểm"><button class="ghost" id="addBtn">+ Thêm người</button></div>
+  <h3 class="sub">📢 Đăng thông báo</h3>
+  <div class="newsform"><input id="nTitle" maxlength="80" placeholder="Tiêu đề, ví dụ: Tối thứ 7 chơi lúc 20h"><textarea id="nBody" maxlength="500" rows="3" placeholder="Nội dung (có thể để trống)"></textarea><button class="ghost" id="nAdd" type="button">Đăng thông báo</button></div>
+  <p class="note" id="nMsg" role="status"></p>
+  <div id="nList"></div>
   <div class="btns">
     <button class="ghost" id="resetBtn">Đặt lại điểm gốc</button>
     <button class="ghost" id="logoutBtn">Thoát admin</button>
@@ -193,6 +242,7 @@ const DEFAULT = [
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let players = DEFAULT.map(p => ({...p}));
 let loaded = false;
+let news = [];
 const $ = id => document.getElementById(id);
 const src = p => p.img || (p.av ? AV[p.id] : "");
 const avatar = p => src(p) ? `<img class="av" src="${src(p)}" alt="Vịt của ${esc(p.name)}">` : `<span class="duck" aria-hidden="true">🦆</span>`;
@@ -220,7 +270,46 @@ onSnapshot(scoreRef, snap => {
   else if (d.pts) players = DEFAULT.map(p => ({...p, pts: typeof d.pts[p.id] === "number" ? d.pts[p.id] : p.pts}));
   loaded = true;
   render();
-}, e => { console.error("Không đọc được dữ liệu:", e); if (!loaded) $('loading').textContent = 'Không tải được bảng xếp hạng. Bạn tải lại trang nhé.'; });
+  news = Array.isArray(d.news) ? d.news : [];
+  renderNews();
+}, e => { console.error("Không đọc được dữ liệu:", e); if (!loaded) $('news').innerHTML = '<p class="card">Không tải được thông báo.</p>'; if (!loaded) $('loading').textContent = 'Không tải được bảng xếp hạng. Bạn tải lại trang nhé.'; });
+
+/* Thông báo */
+function renderNews(){
+  $('news').innerHTML = news.length ? news.map(n => `<article class="card"><h3>${esc(n.title)}</h3>${n.body ? `<p>${esc(n.body)}</p>` : ''}<time>${new Date(n.at).toLocaleDateString('vi-VN')}</time></article>`).join('') : '<p class="card">Chưa có thông báo nào.</p>';
+  $('nList').innerHTML = news.map(n => `<div class="nrow"><span>${esc(n.title)}</span><button class="del" type="button" data-id="${esc(n.id)}" title="Xóa thông báo">🗑</button></div>`).join('');
+}
+async function saveNews(next){
+  $('nMsg').textContent = 'Đang lưu...';
+  const old = news; news = next; renderNews();
+  try { await setDoc(scoreRef, {news: next}, {merge:true}); $('nMsg').textContent = 'Đã lưu, cả làng thấy ngay.'; return true; }
+  catch(e) { news = old; renderNews(); $('nMsg').textContent = 'Không lưu được (' + e.code + '). Kiểm tra lại Rules và email admin.'; return false; }
+}
+$('nAdd').onclick = async () => {
+  const title = $('nTitle').value.trim(), body = $('nBody').value.trim();
+  if (!title) return $('nMsg').textContent = 'Nhập tiêu đề trước nhé.';
+  if (news.length >= 10) return $('nMsg').textContent = 'Tối đa 10 thông báo. Xóa bớt tin cũ nhé.';
+  $('nAdd').disabled = true;
+  if (await saveNews([{id:'n' + Date.now().toString(36), title, body, at:Date.now()}, ...news])) { $('nTitle').value = ''; $('nBody').value = ''; }
+  $('nAdd').disabled = false;
+};
+$('nList').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]');
+  if (b && confirm('Xóa thông báo này?')) saveNews(news.filter(n => n.id !== b.dataset.id));
+});
+
+/* Tìm vai trò */
+const norm = t => t.toLowerCase().normalize('NFC');
+$('roleQ').addEventListener('input', e => {
+  const q = norm(e.target.value.trim()); let total = 0;
+  document.querySelectorAll('.faction').forEach(f => {
+    let n = 0;
+    f.querySelectorAll('li').forEach(li => { li.hidden = !norm(li.textContent).includes(q); if (!li.hidden) n++; });
+    f.hidden = !n; total += n;
+    f.open = q ? n > 0 : f.classList.contains('g');
+  });
+  $('noRole').hidden = total > 0;
+});
 
 /* Admin */
 let isAdmin = false, timer;
@@ -243,7 +332,7 @@ function saveSoon(){
   timer = setTimeout(() => {
     say('Đang lưu...');
     const roster = players.map(p => { const o = {id:p.id, name:p.name, pts:p.pts}; if (p.tag) o.tag = p.tag; if (p.av) o.av = 1; if (p.img) o.img = p.img; return o; });
-    setDoc(scoreRef, {roster, updatedAt: Date.now()})
+    setDoc(scoreRef, {roster, updatedAt: Date.now()}, {merge:true})
       .then(() => say('Đã lưu lên Firebase, cả làng thấy ngay.'))
       .catch(e => say('Không lưu được (' + e.code + '). Kiểm tra lại Rules và email admin.'));
   }, 700);
